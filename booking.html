@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <link rel="stylesheet" href="booking.css" />
+    <title>تأكيد الحجز والدفع - تذكرة بلس</title>
+</head>
+<body>
+    
+    <div class="booking-wrapper">
+        <div class="booking-container">
+            <aside class="match-summary">
+                <div class="summary-details">
+                    <div class="match-badge">مباراة قمة</div>
+                    <h2>إشبيلية ضد أتلتيكو مدريد</h2>
+                    <p class="date">📅 18 ديسمبر 2025</p>
+                    <p class="venue"><i class="fas fa-map-marker-alt"></i>  ملعب رامون سانشيز بيزخوان</p>
+                    
+                    <div class="stadium-wrapper">
+                        <div class="stadium-map">
+                            <div class="stand upper" data-type="upper">الدرجة الثانية</div>
+                            <div class="pitch-container">
+                                <div class="stand side" data-type="goal">خلف المرمى</div>
+                                <div class="pitch">
+                                    <div class="center-circle"></div>
+                                    <div class="center-line"></div>
+                                </div>
+                                <div class="stand side" data-type="goal">خلف المرمى</div>
+                            </div>
+                            <div class="stand vip" data-type="vip">المنصة الذهبية VIP</div>
+                            <div class="stand lower" data-type="lower">الدرجة الأولى</div>
+                        </div>
+                        <p class="map-hint">الخريطة توضح توزيع الفئات</p>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="booking-form-section">
+                <h1>إكمال عملية الحجز</h1>
+                <form id="bookingForm">
+                    <div class="form-section-title">1. معلومات التذكرة</div>
+                    <div class="form-group">
+                        <label>نوع التذكرة</label>
+                        <select id="ticketType" required>
+                            <option value="" disabled selected>اختر فئة التذكرة...</option>
+                            <option value="vip" data-price="1500">VIP - المنصة الذهبية (1500 دولار)</option>
+                            <option value="lower" data-price="500">Lower Level - الدرجة الأولى (500 دولار)</option>
+                            <option value="upper" data-price="300">Upper Level - الدرجة الثانية (300 دولار)</option>
+                            <option value="goal" data-price="150">Behind the Goal - خلف المرمى (150 دولار)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>عدد التذاكر</label>
+                            <input type="number" id="ticketCount" min="1" max="1" value="1" />
+                        </div>
+                        <div class="form-group">
+                            <label>الاسم الكامل</label>
+                            <input type="text" placeholder="أدخل اسمك الكامل" required />
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">2. تفاصيل الدفع</div>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-apple-pay"></i>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم البطاقة</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-credit-card"></i>
+                            <input type="text" placeholder="**** **** **** ****" maxlength="16" required />
+                        </div>
+                    </div>
+
+                    <div class="form-row card-extra">
+                        <div class="form-group">
+                            <label>تاريخ الانتهاء</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5" required />
+                        </div>
+                        <div class="form-group">
+                            <label>رمز الأمان (CVV)</label>
+                            <input type="password" placeholder="123" maxlength="3" required />
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                      <label>البريد الإلكتروني</label>
+                      <input type="email" placeholder="example@email.com" required />
+                    </div>
+
+                    <div class="total-price">
+                        <span>المبلغ الإجمالي المطلوب:</span>
+                        <strong id="finalPrice">0 دولار</strong>
+                    </div>
+
+                    <button type="submit" class="submit-btn">تأكيد الحجز والدفع الآن</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
